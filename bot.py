@@ -1,15 +1,14 @@
 
 
 import sqlite3
+import os
 from telegram import InlineKeyboardButton, InlineKeyboardMarkup, Update
 from telegram.ext import (
     Application, CommandHandler, CallbackQueryHandler,
     MessageHandler, ContextTypes, filters
 )
-
-TOKEN = "ВСТАВЬ_СЮДА_ТОКЕН_БОТА"
+TOKEN = os.environ["BOT_TOKEN"]
 DB = "gugerr.db"
-
 def db():
     conn = sqlite3.connect(DB)
     conn.execute("""
